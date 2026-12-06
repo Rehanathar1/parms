@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient’s Appointment &amp; Record Management System</title>
+<style>:root{--bg:#fff;--card:#fff;--ink:#14303f;--mute:#5d7686;--line:#e2ecf2;--brand:#0b6fa8;--brand2:#0fb5a6;--bi:#fff;--soft:#eef6fb;--warn:#fff6dd;--wi:#855700;--ok:#e3f6ec;--oi:#0f6a40;--bad:#fdecea;--bdi:#a22b1f;--info:#e8f1ff;--ii:#1d4f9c;--sh:0 1px 3px rgba(20,48,63,.06),0 4px 14px rgba(11,111,168,.06);--f:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 var(--f)}
+h1,h2,h3{margin:0;line-height:1.2}h3{font-size:1.05rem;margin-bottom:8px}.sec{margin:18px 0 10px}
+.ic{flex:none;vertical-align:-4px}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);color:var(--ink);padding:18px 14px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px}.brand b{font-size:.86rem;line-height:1.25;color:var(--brand)}.logo{width:38px;height:38px;flex:none}
+.portal{display:flex;align-items:center;gap:8px;background:var(--soft);color:var(--brand);font-weight:700;border-radius:10px;padding:8px 12px;font-size:.9rem}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side nav button{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left}
+.side nav button:hover{background:var(--soft)}.side nav button[aria-current=true]{background:var(--brand);color:#fff}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px}
+.me small{display:block;opacity:.88;font-size:.76rem}.me b{display:block;font-size:.9rem;overflow-wrap:anywhere}
+.av{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.ico{border:1px solid var(--line);background:#fff;color:var(--brand);border-radius:8px;padding:6px;cursor:pointer;line-height:0;margin-left:auto;font-size:1.3rem}
+.content{padding:22px 24px 60px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.topbar h1{font-size:1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}.grid .card{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.stat{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--sh)}
+.si{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--brand);flex:none}
+.stat.ok .si{background:var(--ok);color:var(--oi)}.stat.warn .si{background:var(--warn);color:var(--wi)}
+.n{font-size:1.7rem;font-weight:800;line-height:1}.l{color:var(--mute);font-size:.85rem;margin-top:3px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand2);color:var(--ink);border-radius:16px;padding:18px 22px;margin-bottom:14px;box-shadow:var(--sh)}.welcome h2{font-size:1.4rem}.welcome p{margin:4px 0 0;color:var(--mute)}
+.pics{display:flex;gap:10px;flex:none}.pics span{width:58px;height:58px;border-radius:16px;background:var(--soft);color:var(--brand);display:grid;place-items:center}
+.chart svg{width:100%;height:auto;color:var(--mute)}.dn{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.dn svg{width:150px;flex:none}
+.legend{display:grid;gap:4px;font-size:.9rem}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}.lk{position:sticky;top:16px}
+.plan{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px;display:grid;gap:12px}.inl{display:flex;gap:8px}.inl input{flex:1}
+.filt{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.dh{display:flex;justify-content:space-between;align-items:center}.dh .ico{background:var(--soft);color:var(--ink)}
+.b.Awaiting-report,.b.At-lab,.b.In-room{background:var(--info);color:var(--ii)}.b.Requested{background:var(--warn);color:var(--wi)}.b.Ready{background:var(--ok);color:var(--oi)}
+body.auth .authwrap{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.hero{background:#fff;color:var(--ink);padding:40px;display:flex;flex-direction:column;justify-content:center;gap:14px;border-right:1px solid var(--line)}
+.hero h1{font-size:1.9rem;color:var(--brand);line-height:1.2}.hero p{max-width:36ch;margin:0;font-size:1.02rem;color:var(--mute)}.illus{max-width:380px;width:100%}
+.feat{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}.feat li{display:flex;gap:8px;align-items:center}.feat .ic{color:var(--brand2)}
+.authcard{display:flex;flex-direction:column;justify-content:center;padding:32px;max-width:470px;width:100%;margin:0 auto}.authcard h2{font-size:1.6rem}
+.demo{margin-top:14px;font-size:.88rem;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:1000px){.split{grid-template-columns:1fr}.lk{position:static;order:-1}}
+@media (max-width:860px){.shell{grid-template-columns:1fr}.side{height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;z-index:5}
+ .side nav{order:3;flex-direction:row;width:100%;overflow-x:auto;gap:4px}.side nav button{padding:8px 10px;white-space:nowrap;font-size:.9rem}
+ .me{margin:0 0 0 auto;padding:4px 6px}.me .mt{display:none}.content{padding:14px 12px 60px}.topbar h1{font-size:1.3rem}
+ body.auth .authwrap{grid-template-columns:1fr}.hero{padding:22px}.illus{max-width:210px}.hero h1{font-size:1.25rem}.feat{display:none}.authcard{padding:20px 16px}.welcome{padding:16px}.pics{display:none}.portal{display:none}.brand b{font-size:.74rem}}
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--mute);font-weight:700}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 10px;min-width:0}
+textarea{resize:vertical;min-height:70px}
+.chip{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 11px;font-weight:700;font-size:.88rem}
+.slot{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.slot.free{background:transparent;border-style:dashed}.slot.mine{border:2px solid var(--brand)}.t{font-weight:700}
+.btn{border:1px solid var(--brand);background:var(--brand);color:var(--bi);font:inherit;font-weight:700;border-radius:9px;padding:8px 14px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--brand)}.btn.bad{background:transparent;border-color:var(--bdi);color:var(--bdi)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.b{border-radius:9px;padding:4px 10px;font-weight:700;font-size:.88rem;background:var(--soft)}.b.Waiting{background:var(--warn);color:var(--wi)}.b.Done{background:var(--ok);color:var(--oi)}.b.No-show,.b.Cancelled{background:var(--bad);color:var(--bdi)}
+.note{color:var(--mute);margin:0 0 12px}.buffer{background:var(--warn);color:var(--wi);border-radius:12px;padding:10px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}.grid .card{margin:0}
+.panel{border:2px solid var(--brand)}.hist{border-top:1px solid var(--line);padding:6px 0;font-size:.93rem}
+.f{display:grid;gap:12px;margin-top:12px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.days{display:flex;flex-wrap:wrap;gap:10px}.days label{flex-direction:row;align-items:center;gap:4px;color:var(--ink)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.93rem;vertical-align:top}th{color:var(--mute);font-size:.85rem}
+.stars{display:flex;gap:2px;margin:6px 0}.star{border:0;background:none;font-size:2rem;line-height:1;color:var(--line);cursor:pointer;padding:0 2px}.star.on{color:#e0a100}.rv{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.login select{width:100%}
+.stars{display:flex;gap:2px}.star{border:0;background:none;font-size:2rem;line-height:1;color:var(--line);cursor:pointer;padding:2px}.star.on{color:#e0a100}.sv{color:#e0a100;letter-spacing:1px}.rv{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;display:grid;gap:10px}
+.empty{padding:22px;text-align:center;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--bdi);color:#fff;padding:10px 16px;border-radius:10px;max-width:90vw}
+@media (max-width:560px){.slot{grid-template-columns:1fr auto}.slot .t{grid-column:1/-1}.f2{grid-template-columns:1fr}}
+</style></head>
+<body><main id="main"></main><div id="toast" role="alert" hidden></div><dialog id="dlg"></dialog>
+<script>
+
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const empty=t=>`<div class="empty">${t}</div>`,bd=s=>`<span class="b ${s.replace(' ','-')}">${s}</span>`,cap=s=>s[0].toUpperCase()+s.slice(1);
+const ROLES=[['patient','Patient'],['doctor','Doctor'],['admin','Admin'],['owner','Owner'],['lab','Laboratory']];
+const st=n=>`<span class="sv" aria-label="${n} out of 5">${'★'.repeat(Math.round(n))}${'☆'.repeat(5-Math.round(n))}</span>`;
+const rate=(r,n)=>n?` ★${r} (${n})`:'';
+let me=null,V={tab:'',role:'patient',reg:false,date:new Date().toLocaleDateString('en-CA'),hosp:'',doc:'',edit:null,q:'',rv:null,lid:'',lp:'',rf:{q:'',doctor:'',date:'',status:'Done'},lq:'',draft:null};
+async function api(p,m,b){const r=await fetch('/api'+p,{method:m||'GET',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});
+  const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&me&&p!=='/login'){me=null;render()}throw new Error(j.error||'Something went wrong')}return j}
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,4500)};
+const val=id=>$(id).value;
+const fileLink=l=>l.file_ext?`<a href="/api/reports/${l.id}/file" target="_blank" rel="noopener">Open ${l.file_ext.toUpperCase()} file</a>`:'';
+const labRow=(l,vid)=>`<div class="hist">${vid&&l.appt_id===vid?'<span class="b At-lab">This visit</span> ':''}<b>${esc(l.test)}</b> · ${esc(l.hospital_name)}${l.doctor_name?' · requested by '+esc(l.doctor_name):''} · ${l.status==='Ready'?esc(l.ready_at):'Requested'}<br>
+  ${l.status==='Ready'?`${esc(l.summary)} ${fileLink(l)}`:'<i>Waiting for the lab</i>'}</div>`;
+
+async function bookView(){
+  const hs=await api('/hospitals');if(!V.hosp||!hs.some(h=>h.id==V.hosp))V.hosp=hs[0]?.id;
+  const ds=V.hosp?await api('/doctors?hospital='+V.hosp):[];if(!ds.some(d=>d.id==V.doc))V.doc=ds[0]?.id||'';
+  let h=(me.age&&me.phone?'':profileCard())+`<div class="bar"><label>Hospital<select id="hosp">${hs.map(x=>`<option value="${x.id}"${x.id==V.hosp?' selected':''}>${esc(x.name)}${rate(x.rating,x.nrev)}</option>`).join('')}</select></label>
+  <label>Doctor<select id="doc">${ds.map(x=>`<option value="${x.id}"${x.id==V.doc?' selected':''}>${esc(x.name)} – ${esc(x.dept)}${rate(x.rating,x.nrev)}</option>`).join('')}</select></label>
+  <label>Date<input type="date" id="date" min="${new Date().toLocaleDateString('en-CA')}" value="${V.date}"></label></div>`;
+  if(!V.doc)return h+empty('No doctors are listed at this hospital yet.');
+  const r=await api(`/slots?doctor=${V.doc}&date=${V.date}`);h+=`<p class="note">${esc(r.info)}</p>`;
+  if(r.msg)return h+empty(esc(r.msg));
+  return h+`<label style="margin-bottom:12px">Your complaint (needed to book)<textarea id="cmp"></textarea></label>`+r.slots.map(x=>`<div class="slot ${x.state==='free'?'free':x.state==='mine'?'mine':''}"><div class="t">${x.time}</div>
+  <div class="note" style="margin:0">${{free:'Open slot',mine:'Your appointment',taken:'Booked'}[x.state]}</div><div class="act">${x.state==='free'?`<button class="btn alt" data-act="book" data-id="${x.i}">Book</button>`:''}</div></div>`).join('');
+}
+const rvForm=()=>`<div class="rv"><b>Review the ${V.rv.t}</b><div class="stars" role="group" aria-label="Star rating">${[1,2,3,4,5].map(n=>`<button type="button" class="star${n<=V.rv.s?' on':''}" data-act="star" data-id="${n}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div>
+  <label>Your review (optional)<textarea id="rvt">${esc(V.rv.x)}</textarea></label><div class="act"><button class="btn alt" data-act="rvx">Cancel</button><button class="btn" data-act="rvsave">Submit review</button></div></div>`;
+async function visitsView(){
+  const v=await api('/visits');if(!v.length)return empty('No appointments yet.');
+  return v.map(a=>{const rd=(a.reviewed||'').split(',');
+    return `<div class="card"><div class="act" style="justify-content:space-between"><b>${esc(a.doctor_name)} · ${esc(a.hospital)}</b>${a.first_doctor?' <small>(first seen by '+esc(a.first_doctor)+')</small>':''}${bd(a.status)}</div>
+  <div class="note" style="margin:2px 0 8px">${a.date}, ${a.time}</div><div><b>Complaint:</b> ${esc(a.complaint)}</div>
+  ${['Done','Awaiting report'].includes(a.status)?`<div><b>Diagnosis:</b> ${esc(a.dx)}</div><div><b>Medicine:</b> ${esc(a.rx)||'–'}</div>
+   <div class="act" style="margin-top:10px;justify-content:flex-start">${(a.status==='Done'?['doctor','hospital']:[]).filter(t=>!rd.includes(t)).map(t=>`<button class="btn alt" data-act="rvopen" data-id="${a.id}" data-t="${t}">Review ${t}</button>`).join('')}${rd.includes('doctor')&&rd.includes('hospital')?'<span class="note" style="margin:0">Thanks for your reviews.</span>':''}</div>`:''}
+  ${V.rv&&V.rv.id==a.id?rvForm():''}
+  ${a.status==='Waiting'?`<div class="act" style="margin-top:10px"><button class="btn alt" data-act="editc" data-id="${a.id}" data-c="${esc(a.complaint)}">Edit complaint</button><button class="btn bad" data-act="cancel" data-id="${a.id}">Cancel appointment</button></div>`:''}</div>`}).join('');
+}
+async function labsView(){const l=await api('/my-labs');return l.length?l.map(x=>`<div class="card">${labRow(x).replace('class="hist"','')}</div>`).join(''):empty('No lab reports yet. Reports uploaded by a laboratory appear here.')}
+const revList=l=>l.length?l.map(r=>`<div class="card"><div class="act" style="justify-content:space-between"><span>${st(r.stars)} <b>${r.target?cap(r.target)+(r.target==='doctor'?' · '+esc(r.doctor_name):''):''}</b></span><small>${r.date}</small></div>${r.text?`<p style="margin:6px 0 0">${esc(r.text)}</p>`:''}${r.patient?`<small>by ${esc(r.patient)}</small>`:''}</div>`).join(''):empty('No reviews yet.');
+async function dreviewsView(){const r=await api('/my-reviews');return `<p class="note">${r.avg?`Average rating: ${st(r.avg)} ${r.avg} from ${r.list.length} review${r.list.length>1?'s':''}`:'Patients can review you after a completed visit.'}</p>`+revList(r.list)}
+async function areviewsView(){const r=await api('/admin/reviews');return `<p class="note">${r.avg?`Hospital rating: ${st(r.avg)} ${r.avg}`:'No hospital ratings yet.'} Doctor reviews are shown with the doctor’s name.</p>`+revList(r.list)}
+async function docsView(){
+  const ds=await api('/admin/doctors'),e=V.edit;let h=`<div class="bar"><button class="btn" data-act="docnew">Add doctor</button></div>`;
+  if(e){h+=`<div class="card"><h3>${e.id?'Edit':'Add'} doctor</h3><div class="f"><label>Name<input id="fn" value="${esc(e.name||'')}"></label>
+  ${e.id?`<div class="note" style="margin:0">Login ID: ${e.cnic}</div>`:`<div class="f2"><label>ID card number<input id="fc" inputmode="numeric" placeholder="12345-1234567-1"></label><label>Password (6+ characters)<input id="fp" type="password"></label></div>`}
+  <div class="f2"><label>Department<input id="fd" value="${esc(e.dept||'')}"></label><label>Minutes per patient<select id="fl">${[10,15,20,30].map(m=>`<option${m===(e.slot||15)?' selected':''}>${m}</option>`).join('')}</select></label></div>
+  <div class="days">${DN.map((n,i)=>`<label><input type="checkbox" class="dy" value="${i}"${(e.days||[1,2,3,4,5]).includes(i)?' checked':''}>${n}</label>`).join('')}</div>
+  <div class="f2"><label>OPD starts<input id="fs" type="time" value="${e.start||'09:00'}"></label><label>OPD ends<input id="fe" type="time" value="${e.end||'12:00'}"></label></div>
+  ${e.id?'<div class="note" style="margin:0">Changing days, timings or minutes per patient cancels upcoming bookings so patients can rebook.</div>':''}
+  <div class="act"><button class="btn alt" data-act="docx">Cancel</button><button class="btn" data-act="docsave"${e.id?` data-id="${e.id}"`:''}>Save doctor</button></div></div></div>`}
+  return h+(ds.length?`<div class="grid">${ds.map(d=>`<div class="card"><h3>${esc(d.name)}</h3><div class="note" style="margin:0 0 8px;color:var(--brand);font-weight:700">${esc(d.dept)}</div>
+  <div>${d.days.map(i=>DN[i]).join(', ')}<br>${d.start} – ${d.end} · ${d.slot} min each<br><b>${d.patients} patients/day</b><br><small>Login ID ${d.cnic}</small></div>
+  <div class="act" style="margin-top:12px;justify-content:flex-start"><button class="btn alt" data-act="docedit" data-id="${d.id}">Edit</button><button class="btn bad" data-act="docdel" data-id="${d.id}" data-n="${esc(d.name)}">Remove</button></div></div>`).join('')}</div>`:empty('No doctors yet. Add the first one.'));
+}
+async function labstaffView(){
+  const l=await api('/admin/lab');
+  return `<div class="card"><h3>Add laboratory account</h3><div class="f"><label>Lab name<input id="ln" placeholder="e.g. Main Laboratory"></label><div class="f2"><label>ID card number<input id="lc" inputmode="numeric"></label><label>Password (6+)<input id="lpw" type="password"></label></div><button class="btn" data-act="labadd">Create lab account</button></div></div>`+
+  (l.length?`<div class="grid">${l.map(x=>`<div class="card"><h3>${esc(x.name)}</h3><small>Login ID ${x.cnic}</small><div class="act" style="margin-top:10px;justify-content:flex-start"><button class="btn bad" data-act="labdel" data-id="${x.cnic}" data-n="${esc(x.name)}">Remove</button></div></div>`).join('')}</div>`:empty('No laboratory accounts yet.'));
+}
+async function hospView(){
+  const hs=await api('/owner/hospitals');
+  return `<div class="grid">${hs.map(h=>`<div class="card"><h3>${esc(h.name)}</h3><p class="note" style="margin:4px 0">${h.doctors} doctors · ${h.labs} lab account${h.labs==1?'':'s'}${h.nrev?` · ${st(h.rating)} ${h.rating} (${h.nrev})`:''}</p>
+  <div>Admins: ${h.admins.map(a=>esc(a.name)+' <small>('+a.cnic+')</small>').join(', ')||'none yet'}</div><div class="act" style="margin-top:12px;justify-content:flex-start"><button class="btn bad" data-act="hospdel" data-id="${h.id}" data-n="${esc(h.name)}">Delete hospital</button></div></div>`).join('')}</div>
+  <div class="card" style="margin-top:12px"><h3>Add hospital</h3><div class="bar" style="margin:10px 0 0"><label style="flex:1">Hospital name<input id="hn"></label><button class="btn" data-act="hospadd" style="align-self:end">Add</button></div></div>
+  <div class="card"><h3>Add hospital admin</h3><div class="f"><label>Hospital<select id="ah">${hs.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('')}</select></label>
+  <label>Admin name<input id="an"></label><div class="f2"><label>ID card number<input id="ac" inputmode="numeric"></label><label>Password (6+)<input id="ap" type="password"></label></div><button class="btn" data-act="adminadd">Create admin</button></div></div>`;
+}
+const b64=f=>new Promise((ok,no)=>{if(!f)return ok(null);if(f.size>3*1024*1024)return no(new Error('The file must be under 3 MB.'));const r=new FileReader();r.onload=()=>ok({name:f.name,data:String(r.result).split(',')[1]});r.onerror=()=>no(new Error('Could not read the file.'));r.readAsDataURL(f)});
+async function upload(body,fileEl){const x=await b64(fileEl.files[0]);await api('/lab/upload','POST',{...body,filename:x?x.name:'',data:x?x.data:''});toast('Report uploaded.');render()}
+// ===== v3: icons, charts, shell, dashboards =====
+const P={grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+clipboard:'<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>',
+flask:'<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/>',
+stethoscope:'<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-1"/><circle cx="20" cy="12" r="2"/>',
+hospital:'<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M12 9v6M9 12h6"/>',
+users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+usercheck:'<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M17 11l2 2 4-4"/>',
+star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+search:'<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>',
+logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+pill:'<path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/>',
+microscope:'<path d="M6 18h8M3 22h18M14 22a7 7 0 0 0 0-14h-1"/><path d="M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2zM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>',testtube:'<path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2"/><path d="M8.5 2h7M14.5 16h-5"/>',droplet:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',bed:'<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M2 16h20M6 10V6h5a3 3 0 0 1 3 3v1"/>',user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',doctor:'<circle cx="12" cy="7" r="4"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/><path d="M12 15v3M10.5 16.5h3"/>',briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',idcard:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h5M13 14h4"/>',shieldcheck:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'};
+const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
+const NAME='Patient’s Appointment &amp; Record Management System';
+const LOGO='<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b6fa8"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#fff"/></svg>';
+const ILLUS='<svg class="illus" viewBox="0 0 320 210" aria-hidden="true"><circle cx="160" cy="108" r="96" fill="#eef6fb"/><rect x="165" y="55" width="110" height="125" rx="8" fill="#fff" stroke="#0b6fa8" stroke-width="3"/><rect x="205" y="80" width="30" height="8" rx="2" fill="#0fb5a6"/><rect x="216" y="69" width="8" height="30" rx="2" fill="#0fb5a6"/><g fill="#cfe7f2"><rect x="180" y="110" width="20" height="16" rx="2"/><rect x="210" y="110" width="20" height="16" rx="2"/><rect x="240" y="110" width="20" height="16" rx="2"/><rect x="180" y="135" width="20" height="16" rx="2"/><rect x="240" y="135" width="20" height="16" rx="2"/></g><rect x="212" y="138" width="16" height="42" rx="3" fill="#0b6fa8"/><circle cx="95" cy="88" r="20" fill="#ffd7b5"/><path d="M75 84a20 20 0 0 1 40 0c-8-8-30-8-40 0z" fill="#3b2f2f"/><path d="M60 180v-40a35 30 0 0 1 70 0v40z" fill="#fff" stroke="#0b6fa8" stroke-width="3"/><path d="M95 120v35" stroke="#cfe7f2" stroke-width="3"/><path d="M80 118c0 22 30 22 30 0" fill="none" stroke="#0fb5a6" stroke-width="4" stroke-linecap="round"/><circle cx="110" cy="146" r="5" fill="#0fb5a6"/><rect x="20" y="178" width="280" height="4" rx="2" fill="#cfe7f2"/></svg>';
+const EXIST='Saved. This ID card already had a patient account, so the person keeps their current password and can still log in as Patient.';
+const ROLEN={patient:'Patient',doctor:'Doctor',admin:'Hospital admin',owner:'Owner',lab:'Laboratory'};
+const PAL=['#0b6fa8','#0fb5a6','#f59e0b','#8b5cf6','#ef4444','#64748b'];
+function barChart(c){const mx=Math.max(1,...c.values),w=320,h=140,bw=w/Math.max(1,c.values.length);
+  return `<div class="card chart"><h3>${esc(c.title)}</h3><svg viewBox="0 0 ${w} ${h+26}" role="img" aria-label="${esc(c.title)}">${c.values.map((v,i)=>{const bh=Math.round(v/mx*(h-22)),x=i*bw;
+  return `<rect x="${x+bw*.18}" y="${h-bh}" width="${bw*.64}" height="${Math.max(bh,2)}" rx="5" fill="${PAL[i%2]}"/><text x="${x+bw/2}" y="${h-bh-5}" text-anchor="middle" font-size="11" fill="currentColor">${v}</text><text x="${x+bw/2}" y="${h+15}" text-anchor="middle" font-size="9.5" fill="currentColor">${esc(String(c.labels[i]).slice(0,11))}</text>`}).join('')}</svg></div>`}
+function donut(c){const it=c.items.filter(x=>x.value>0),tot=it.reduce((a,x)=>a+x.value,0);
+  if(!tot)return `<div class="card chart"><h3>${esc(c.title)}</h3><div class="note">No data yet.</div></div>`;let off=0;
+  const segs=it.map((x,i)=>{const p=x.value/tot*100,r=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${PAL[i%6]}" stroke-width="6" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${25-off}"/>`;off+=p;return r}).join('');
+  return `<div class="card chart"><h3>${esc(c.title)}</h3><div class="dn"><svg viewBox="0 0 42 42" role="img" aria-label="${esc(c.title)}">${segs}<text x="21" y="23" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor">${tot}</text></svg>
+  <div class="legend">${it.map((x,i)=>`<div><i style="background:${PAL[i%6]}"></i>${esc(x.label)}: <b>${x.value}</b></div>`).join('')}</div></div></div>`}
+const PI={patient:['user','heart','bed'],doctor:['stethoscope','doctor','activity'],admin:['shieldcheck','briefcase','idcard'],lab:['microscope','testtube','droplet'],owner:['hospital','shieldcheck','users']};
+const PORTAL={patient:'Patient Portal',doctor:'Doctor Portal',admin:'Admin Portal',lab:'Laboratory Portal',owner:'Owner Portal'};
+const T={patient:[['home','Dashboard','heart'],['book','Book appointment','calendar'],['visits','My visits','bed'],['labs','Lab reports','testtube']],
+  doctor:[['home','Dashboard','activity'],['opd','My OPD','stethoscope'],['dreviews','My reviews','star']],
+  admin:[['home','Dashboard','shieldcheck'],['docs','Doctors','doctor'],['labstaff','Lab staff','microscope'],['patients','Patients','usercheck'],['records','Patient records','clipboard'],['areviews','Reviews','star']],
+  owner:[['home','Dashboard','hospital'],['hosp','Hospitals','hospital'],['patients','Patients','usercheck']],
+  lab:[['home','Dashboard','microscope'],['lab','Laboratory','testtube']]};
+const VIEWS={home:homeView,book:bookView,visits:visitsView,labs:labsView,opd:opdView,dreviews:dreviewsView,docs:docsView,labstaff:labstaffView,patients:patientsView,records:recordsView,areviews:areviewsView,hosp:hospView,lab:labView};
+async function render(){
+  const m=$('#main');
+  if(!me){document.body.classList.add('auth');m.innerHTML=await authView();return}
+  document.body.classList.remove('auth');
+  const t=T[me.role];if(!t.some(x=>x[0]===V.tab))V.tab='home';const cur=t.find(x=>x[0]===V.tab);
+  let body;try{body=await VIEWS[V.tab]()}catch(e){body=empty(esc(e.message))}
+  m.innerHTML=`<div class="shell"><aside class="side"><div class="brand">${LOGO}<b>${NAME}</b></div><div class="portal">${ic(PI[me.role][0],18)} ${PORTAL[me.role]}</div>
+  <nav aria-label="Sections">${t.map(x=>`<button data-act="tab" data-id="${x[0]}" aria-current="${x[0]===V.tab}">${ic(x[2])}<span>${x[1]}</span></button>`).join('')}</nav>
+  <div class="me"><div class="av">${esc(me.name[0])}</div><div class="mt"><b>${esc(me.name)}</b><small>${ROLEN[me.role]}${me.hospital?' · '+esc(me.hospital):''}</small></div><button class="ico" data-act="logout" title="Log out" aria-label="Log out">${ic('logout',18)}</button></div></aside>
+  <section class="content"><header class="topbar"><h1>${esc(cur[1])}</h1><span class="chip">ID ${me.cnic}</span></header>${body}</section></div>`;
+}
+async function homeView(){
+  const d=await api('/dashboard');
+  return `<div class="welcome"><div><h2>Welcome, ${esc(me.name)}</h2><p>${{patient:'Book visits, follow your treatment and open your lab reports.',doctor:'Your patients, follow-ups and lab results at a glance.',admin:'Your hospital’s doctors, patients and records.',owner:'Every hospital on the platform.',lab:'Pending tests and completed reports.'}[me.role]}</p></div><div class="pics">${PI[me.role].map(n=>`<span>${ic(n,30)}</span>`).join('')}</div></div>
+  <div class="cards">${d.cards.map(c=>`<div class="stat ${c.tone||''}"><div class="si">${ic(c.icon,24)}</div><div><div class="n">${c.value}</div><div class="l">${c.label}</div></div></div>`).join('')}</div>
+  <div class="two">${d.bar?barChart(d.bar):''}${d.donut?donut(d.donut):''}</div>
+  ${d.next&&d.next.length?`<div class="card"><h3>${ic('calendar')} Your next appointments</h3>${d.next.map(n=>`<div class="hist"><b>${n.date} · ${n.time}</b> — ${esc(n.doctor_name)}, ${esc(n.hospital_name)}</div>`).join('')}</div>`:''}`;
+}
+async function authView(){
+  const r=V.reg&&V.role==='patient',hs=r?await api('/public/hospitals'):[];
+  return `<div class="authwrap"><div class="hero">${ILLUS}<h1>${NAME}</h1><p>Appointments, records and lab reports for every partner hospital, linked to one ID card.</p>
+  <ul class="feat"><li>${ic('calendar')} Online appointments</li><li>${ic('flask')} Lab reports in one place</li><li>${ic('shield')} Secure, role-based access</li></ul></div>
+  <div class="authcard"><h2>${r?'Patient registration':'Welcome back'}</h2><p class="note">${r?'Your account becomes active after the hospital admin or owner approves it.':'Log in with your ID card number and password.'}</p><div class="f">
+  <label>ID card number<input id="lid" inputmode="numeric" placeholder="12345-1234567-1" autocomplete="username" value="${esc(V.lid)}"></label>
+  ${r?`<label>Full name<input id="rn"></label><div class="f2"><label>Age<input id="ra" type="number" min="0" max="120"></label><label>Phone<input id="rp"></label></div><label>Register with hospital<select id="rh">${hs.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('')}</select></label>`:''}
+  <label>Password<input id="lp" type="password" autocomplete="current-password" value="${esc(V.lp)}"></label>
+  ${r?'':`<label>Login as<select id="role">${ROLES.map(x=>`<option value="${x[0]}"${x[0]===V.role?' selected':''}>${x[1]}</option>`).join('')}</select></label>`}
+  ${r?'':'<p class="note" style="margin:0">Doctors, admins and the owner can choose “Patient” here to use their own patient account with the same ID card and password.</p>'}<button class="btn" id="go" data-act="${r?'register':'login'}">${r?'Register':'Log in'}</button>
+  ${V.role==='patient'?`<button class="btn alt" data-act="authsw">${r?'I already have an account':'New patient? Register here'}</button>`:`<div class="note" style="margin:0">${{doctor:'Doctor accounts are created by your hospital admin.',admin:'Hospital admin accounts are created by the platform owner.',owner:'Platform owner only.',lab:'Laboratory accounts are created by your hospital admin.'}[V.role]}</div>`}</div>
+  ${r||!V.demo?'':`<div class="demo"><b>Demo ${V.role} login</b> (change before real use)<br>${{patient:'33333-3333333-3 / patient123',doctor:'22222-2222222-2 / doctor123',admin:'11111-1111111-1 / admin123',owner:'99999-9999999-9 / owner123',lab:'88888-8888888-8 / lab123'}[V.role]}</div>`}</div></div>`;
+}
+const profileCard=()=>`<div class="card"><h3>Complete your patient profile</h3><p class="note">Doctors need your age and phone number when you visit.</p><div class="f2"><label>Age<input id="pa" type="number" min="0" max="120"></label><label>Phone<input id="pp"></label></div><button class="btn" data-act="profile" style="margin-top:10px">Save profile</button></div>`;
+// ----- doctor portal -----
+function roomPanel(p){
+  const dr=V.draft&&V.draft.id===p.id?V.draft:{dx:p.dx,rx:p.rx,notes:p.notes};
+  return `<div class="card panel"><h2>${ic('stethoscope',24)} In room: ${esc(p.name)}</h2><div class="note" style="margin:2px 0 8px">${esc(p.age??'–')} yrs · ${esc(p.phone||'–')} · ID ${esc(p.cnic)}</div>
+  <div><b>Complaint:</b> ${esc(p.complaint)}</div><h3 style="margin:14px 0 4px">Earlier visits (all hospitals)</h3>
+  ${p.history.length?p.history.map(x=>`<div class="hist"><b>${x.date}</b> · ${esc(x.doctor_name)} · ${esc(x.hospital)}<br>${esc(x.dx)||'–'} — ${esc(x.rx)||'–'}</div>`).join(''):'<div class="note">No earlier visits.</div>'}
+  <h3 style="margin:14px 0 4px">Lab reports</h3>${p.labs.length?p.labs.map(l=>labRow(l,p.id)).join(''):'<div class="note">No lab reports yet.</div>'}
+  <div class="plan"><h3 style="margin:0">Plan for this visit</h3><p class="note" style="margin:0">Request a report, suggest medicine, or both. A visit with a report request stays open and re-opens when the patient returns with the result.</p>
+  <label>Add report (lab test)<div class="inl"><input id="lt" placeholder="e.g. CBC, X-ray chest"><button class="btn alt" data-act="labreq" data-id="${p.id}">Send to lab</button></div></label>
+  <label>Suggest medicine<textarea id="rr">${esc(dr.rx)}</textarea></label><label>Diagnosis (optional)<input id="rd" value="${esc(dr.dx)}"></label><label>Doctor’s notes<textarea id="rn">${esc(dr.notes)}</textarea></label>
+  <div class="act"><button class="btn alt" data-act="refresh" data-id="${p.id}">Refresh lab results</button><button class="btn" data-act="finish" data-id="${p.id}">Save and finish</button></div></div></div>`;
+}
+async function opdView(){
+  const r=await api('/opd?date='+V.date);
+  const side=`<aside class="card lk"><h3>${ic('search')} Patient lookup</h3><p class="note">Enter a patient’s ID card number to see their complete history and all previous reports.</p><label>ID card number<input id="lk" inputmode="numeric" placeholder="12345-1234567-1"></label><button class="btn" data-act="lookup" style="margin-top:10px;width:100%">Search patient</button></aside>`;
+  let h=`<div class="bar"><label>Date<input type="date" id="date" value="${V.date}"></label></div><p class="note">${esc(r.info)}</p>`;
+  if(r.room)h+=roomPanel(r.room);
+  if(r.follow&&r.follow.length)h+=`<div class="card"><h3>${ic('testtube')} Follow-ups waiting for reports</h3>${r.follow.map(f=>`<div class="slot"><div class="t">${f.date}</div><div class="who"><b>${esc(f.patient)}</b><span>First seen by ${esc(f.doctor_name)}</span></div><div class="act"><span class="b ${f.pending?'Requested':'Ready'}">${f.pending?'Report pending':'Report ready'}</span><button class="btn" data-act="reopen" data-id="${f.id}"${r.room?' disabled':''}>Re-open visit</button><button class="btn alt" data-act="closevisit" data-id="${f.id}">Close</button></div></div>`).join('')}</div>`;
+  if(r.canLeave)h+=`<p><button class="btn ${r.off?'':'alt'}" data-act="leave" data-off="${r.off?0:1}">${r.off?'Back on duty this day':'Take this day off'}</button></p>`;
+  if(r.msg)return `<div class="split"><div>${h}${empty(esc(r.msg))}</div>${side}</div>`;
+  h+=r.slots.map(x=>{const a=x.appt;if(!a)return `<div class="slot free"><div class="t">${x.time}</div><div class="note" style="margin:0">Open slot</div><div></div></div>`;
+    return `<div class="slot"><div class="t">${x.time}</div><div><b>${esc(a.name)}</b></div><div class="act">${bd(a.status)}${a.status==='Waiting'?`<button class="btn" data-act="callin" data-id="${a.id}"${r.today&&!r.room?'':' disabled'}>Call in</button><button class="btn alt" data-act="noshow" data-id="${a.id}">No-show</button>`:''}</div></div>`}).join('');
+  return `<div class="split"><div>${h}<div class="buffer">Buffer: ${r.buffer} is kept free for long checkups.</div></div>${side}</div>`;
+}
+function showLookup(r){
+  const p=r.patient,dl=$('#dlg');
+  dl.innerHTML=`<div class="dh"><h2>${esc(p.name)}</h2><button class="ico" data-act="dlgx" aria-label="Close">×</button></div><p class="note">${esc(p.age??'–')} yrs · ${esc(p.phone||'–')} · ID ${p.cnic}</p>
+  ${r.reopen_id?`<div class="buffer" style="margin-bottom:12px">This patient has a visit waiting for a report. <button class="btn" data-act="reopen" data-id="${r.reopen_id}" data-c="${p.cnic}"${r.busy?' disabled':''}>Re-open visit</button></div>`:''}
+  <h3>Visits (${r.visits.length})</h3>${r.visits.length?r.visits.map(v=>`<div class="hist"><div class="act" style="justify-content:space-between"><b>${v.date} · ${esc(v.time)}</b>${bd(v.status)}</div>${esc(v.hospital_name)} · ${esc(v.doctor_name)}${v.first_doctor?' (first seen by '+esc(v.first_doctor)+')':''}<br><b>Complaint:</b> ${esc(v.complaint)}<br><b>Diagnosis:</b> ${esc(v.dx)||'–'}<br><b>Medicine:</b> ${esc(v.rx)||'–'}${v.notes?'<br><b>Notes:</b> '+esc(v.notes):''}</div>`).join(''):'<div class="note">No visits yet.</div>'}
+  <h3 style="margin-top:14px">Lab reports (${r.labs.length})</h3>${r.labs.length?r.labs.map(l=>labRow(l)).join(''):'<div class="note">No lab reports yet.</div>'}`;
+  dl.showModal();
+}
+// ----- admin: completed patient records with filters -----
+async function recordsView(){
+  const f=V.rf,ds=await api('/admin/doctors'),r=await api('/admin/records?'+new URLSearchParams({q:f.q,doctor:f.doctor,date:f.date,status:f.status}));
+  return `<div class="card filt"><label>Patient name or ID card<input id="rq" value="${esc(f.q)}" placeholder="Search"></label>
+  <label>Doctor<select id="rdoc"><option value="">All doctors</option>${ds.map(d=>`<option value="${d.id}"${d.id==f.doctor?' selected':''}>${esc(d.name)}</option>`).join('')}</select></label>
+  <label>Date<input type="date" id="rdate" value="${f.date}"></label>
+  <label>Status<select id="rst">${[['Done','Completed'],['all','All statuses'],['Awaiting report','Awaiting report'],['Waiting','Waiting'],['No-show','No-show'],['Cancelled','Cancelled']].map(x=>`<option value="${x[0]}"${x[0]===f.status?' selected':''}>${x[1]}</option>`).join('')}</select></label></div>
+  <p class="note">${r.length} record${r.length==1?'':'s'} found</p>`+(r.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Patient</th><th>Doctor</th><th>Reports</th><th>Medicines</th><th>Diagnosis</th><th>Status</th></tr></thead><tbody>${r.map(a=>`<tr><td>${a.date}<br><small>${esc(a.time)}</small></td><td><b>${esc(a.patient)}</b><br><small>${a.pid}</small></td>
+  <td>${esc(a.doctor_name)}${a.first_doctor?'<br><small>first seen by '+esc(a.first_doctor)+'</small>':''}</td>
+  <td>${a.reports.length?a.reports.map(x=>`${esc(x.test)}${x.status!=='Ready'?' <small>(pending)</small>':x.ext?` <a href="/api/reports/${x.id}/file" target="_blank" rel="noopener">${x.ext.toUpperCase()}</a>`:''}${x.summary?'<br><small>'+esc(x.summary)+'</small>':''}`).join('<hr style="border:0;border-top:1px solid var(--line)">'):'–'}</td>
+  <td>${esc(a.rx)||'–'}</td><td>${esc(a.dx)||'–'}</td><td>${bd(a.status)}</td></tr>`).join('')}</tbody></table></div>`:empty('No records match these filters.'));
+}
+// ----- admin/owner: approve or register patients -----
+async function patientsView(){
+  const l=await api('/staff/patients/pending');
+  return `<div class="card"><h3>${ic('plus')} Register a patient</h3><p class="note">Patients cannot log in until you register or approve them.</p><div class="f"><div class="f2"><label>ID card number<input id="sc" inputmode="numeric"></label><label>Full name<input id="sn"></label></div>
+  <div class="f2"><label>Age<input id="sa" type="number" min="0" max="120"></label><label>Phone<input id="sp"></label></div><label>Password (6+ characters)<input id="spw" type="password"></label><button class="btn" data-act="staffreg">Register patient</button></div></div>
+  <h3 class="sec">Waiting for approval (${l.length})</h3>`+(l.length?`<div class="grid">${l.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><div class="note" style="margin:0">ID ${p.cnic}<br>${esc(p.age??'–')} yrs · ${esc(p.phone||'–')}<br>Chose: ${esc(p.hospital||'no hospital')}</div>
+  <div class="act" style="margin-top:10px;justify-content:flex-start"><button class="btn" data-act="appr" data-id="${p.cnic}">Approve</button><button class="btn bad" data-act="rej" data-id="${p.cnic}" data-n="${esc(p.name)}">Reject</button></div></div>`).join('')}</div>`:empty('No patients are waiting for approval.'));
+}
+// ----- laboratory -----
+async function labView(){
+  const [r,hs]=await Promise.all([api('/lab/overview'),api('/lab/history?q='+encodeURIComponent(V.lq))]);
+  const fileIn=id=>`<input type="file" id="${id}" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">`;
+  let h=`<h3 class="sec" style="margin-top:0">${ic('clock')} Pending Reports (${r.pending.length})</h3>`;
+  h+=r.pending.length?r.pending.map(p=>`<div class="card"><div class="act" style="justify-content:space-between"><h3 style="margin:0">${esc(p.test)}</h3>${p.status==='At lab'?'<span class="b At-lab">Patient at lab</span>':'<span class="b Requested">Awaiting patient</span>'}</div>
+  <div class="note" style="margin:2px 0 8px"><b>${esc(p.patient)}</b> · ${p.pid} · ${esc(p.phone||'no phone')}<br>${p.doctor_name?'Requested by '+esc(p.doctor_name):'Checked in'} on ${p.requested_at}</div>
+  <div class="f"><label>Result / remarks<textarea id="rs${p.id}"></textarea></label><label>Report file (PDF, PNG or JPG, up to 3 MB)${fileIn('rf'+p.id)}</label>
+  <div class="act">${p.status==='Requested'?`<button class="btn alt" data-act="arrived" data-id="${p.id}">Mark patient arrived</button>`:''}<button class="btn" data-act="labup" data-id="${p.id}">Upload report</button></div></div></div>`).join(''):empty('No pending reports. Patients who arrive for a test will appear here.');
+  h+=`<div class="card"><h3>${ic('droplet')} Walk-in patient</h3><div class="f"><div class="f2"><label>Patient ID card number<input id="wc" inputmode="numeric" placeholder="12345-1234567-1"></label><label>Test name<input id="wt" placeholder="e.g. X-ray chest"></label></div>
+  <label>Result / remarks (only if uploading now)<textarea id="ws"></textarea></label><label>Report file${fileIn('wf')}</label><div class="act"><button class="btn alt" data-act="labcheck">Check in (test pending)</button><button class="btn" data-act="labwalk">Upload report now</button></div></div></div>`;
+  h+=`<h3 class="sec">${ic('testtube')} Past data: all lab tests</h3><div class="card"><label>${ic('search',16)} Search by patient name, ID card, phone, date or test name<input id="lq" value="${esc(V.lq)}" placeholder="e.g. Hamid, 33333-3333333-3, 0300, 2026-12-04, CBC"></label></div><p class="note">${hs.length} report${hs.length==1?'':'s'}</p>`;
+  return h+(hs.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Patient</th><th>Test</th><th>Requested by</th><th>Result</th></tr></thead><tbody>${hs.map(x=>`<tr><td>${esc(x.ready_at)}</td><td><b>${esc(x.patient)}</b><br><small>${x.pid} · ${esc(x.phone||'')}</small></td><td>${esc(x.test)}</td><td>${esc(x.doctor_name)||'Walk-in'}</td><td>${esc(x.summary)} ${fileLink(x)}</td></tr>`).join('')}</tbody></table></div>`:empty('No lab tests found.'));
+}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,id=b.dataset.id,d=b.dataset;
+  try{
+    if(a==='dlgx')return $('#dlg').close();
+    if(a==='authsw'){V.lid=val('#lid');V.lp=val('#lp');V.reg=!V.reg;return render()}
+    if(a==='login'){me=await api('/login','POST',{cnic:val('#lid'),password:val('#lp'),role:V.role});V.tab='home';V.lid=V.lp='';return render()}
+    if(a==='register'){await api('/register','POST',{cnic:val('#lid'),name:val('#rn'),age:val('#ra'),phone:val('#rp'),password:val('#lp'),hospital_id:val('#rh')});
+      V.reg=false;V.lp='';toast('Registration received. You can log in after the hospital admin or owner approves your account.');return render()}
+    if(a==='logout'){await api('/logout','POST');me=null;V.tab='home';return render()}
+    if(a==='tab'){V.tab=id;V.rv=null;return render()}
+    if(a==='profile'){const r=await api('/profile','POST',{age:val('#pa'),phone:val('#pp')});me.age=r.age;me.phone=r.phone;return render()}
+    if(a==='book'){await api('/book','POST',{doctor:V.doc,date:V.date,slot:id,complaint:val('#cmp')});toast('Appointment booked.');return render()}
+    if(a==='cancel'){await api(`/visits/${id}/cancel`,'POST');return render()}
+    if(a==='editc'){const c=prompt('Edit your complaint',d.c);if(c===null)return;await api(`/visits/${id}/complaint`,'POST',{complaint:c});return render()}
+    if(a==='rvopen'){V.rv={id:+id,t:d.t,s:0,x:''};return render()}
+    if(a==='star'){V.rv.x=val('#rvt');V.rv.s=+id;return render()}
+    if(a==='rvx'){V.rv=null;return render()}
+    if(a==='rvsave'){if(!V.rv.s)throw new Error('Tap a star to rate first.');await api('/reviews','POST',{appt:V.rv.id,target:V.rv.t,stars:V.rv.s,text:val('#rvt')});V.rv=null;toast('Thank you for your review.');return render()}
+    if(a==='leave'){await api('/leave','POST',{date:V.date,off:d.off==='1'});return render()}
+    if(a==='callin'){const c=prompt('Enter the patient’s ID card number to open their profile');if(c===null)return;await api(`/appts/${id}/callin`,'POST',{cnic:c});return render()}
+    if(a==='noshow'){await api(`/appts/${id}/noshow`,'POST');return render()}
+    if(a==='lookup')return showLookup(await api('/patient-lookup?cnic='+encodeURIComponent(val('#lk'))));
+    if(a==='reopen'){const c=d.c||prompt('Enter the patient’s ID card number to re-open this visit');if(!c)return;await api(`/appts/${id}/reopen`,'POST',{cnic:c});if($('#dlg').open)$('#dlg').close();V.tab='opd';return render()}
+    if(a==='closevisit'){if(!confirm('Close this visit without further treatment? It will not re-open.'))return;await api(`/appts/${id}/close`,'POST');return render()}
+    if(a==='labreq'){const t=val('#lt').trim();V.draft={id:+id,dx:val('#rd'),rx:val('#rr'),notes:val('#rn')};await api(`/appts/${id}/labrequest`,'POST',{test:t});toast('Report request sent to the lab.');return render()}
+    if(a==='refresh'){V.draft={id:+id,dx:val('#rd'),rx:val('#rr'),notes:val('#rn')};return render()}
+    if(a==='finish'){const t=val('#lt').trim();if(t){await api(`/appts/${id}/labrequest`,'POST',{test:t});$('#lt').value=''}
+      const r=await api(`/appts/${id}/finish`,'POST',{dx:val('#rd'),rx:val('#rr'),notes:val('#rn')});V.draft=null;
+      toast(r.status==='Done'?'Visit closed.':'Saved. The visit stays open and re-opens when the patient returns with the report.');return render()}
+    if(a==='docnew'){V.edit={};return render()}
+    if(a==='docx'){V.edit=null;return render()}
+    if(a==='docedit'){V.edit=(await api('/admin/doctors')).find(x=>x.id==id);return render()}
+    if(a==='docdel'){if(!confirm(`Remove ${d.n}? Their login is deleted and upcoming bookings are cancelled. Past records stay.`))return;await api('/admin/doctors/'+id,'DELETE');return render()}
+    if(a==='docsave'){const f={name:val('#fn'),dept:val('#fd'),start:val('#fs'),end:val('#fe'),slot:val('#fl'),days:$$('.dy:checked').map(x=>+x.value)};
+      let r;if(id)await api('/admin/doctors/'+id,'PUT',f);else r=await api('/admin/doctors','POST',{...f,cnic:val('#fc'),password:val('#fp')});V.edit=null;toast(r&&r.existing?EXIST:'Doctor saved.');return render()}
+    if(a==='labadd'){const r=await api('/admin/lab','POST',{name:val('#ln'),cnic:val('#lc'),password:val('#lpw')});toast(r.existing?EXIST:'Lab account created.');return render()}
+    if(a==='labdel'){if(!confirm(`Remove the lab account ${d.n}?`))return;await api('/admin/lab/'+encodeURIComponent(id),'DELETE');return render()}
+    if(a==='arrived'){await api('/lab/arrived/'+id,'POST');return render()}
+    if(a==='labcheck'){await api('/lab/checkin','POST',{cnic:val('#wc'),test:val('#wt')});toast('Patient checked in. The report is now pending.');return render()}
+    if(a==='labup')return await upload({request_id:id,summary:val('#rs'+id)},$('#rf'+id));
+    if(a==='labwalk')return await upload({cnic:val('#wc'),test:val('#wt'),summary:val('#ws')},$('#wf'));
+    if(a==='staffreg'){await api('/staff/patients','POST',{cnic:val('#sc'),name:val('#sn'),age:val('#sa'),phone:val('#sp'),password:val('#spw')});toast('Patient registered. They can log in now.');return render()}
+    if(a==='appr'){await api(`/staff/patients/${encodeURIComponent(id)}/approve`,'POST');toast('Patient approved.');return render()}
+    if(a==='rej'){if(!confirm(`Reject ${d.n}? Their registration is deleted.`))return;await api('/staff/patients/'+encodeURIComponent(id),'DELETE');return render()}
+    if(a==='hospadd'){await api('/owner/hospitals','POST',{name:val('#hn')});return render()}
+    if(a==='hospdel'){if(!confirm(`Delete “${d.n}”?\n\nIts admins, doctors and lab accounts are removed and upcoming bookings are cancelled. Patients’ past visits and reports stay in their history.`))return;
+      await api('/owner/hospitals/'+id,'DELETE');toast('Hospital deleted.');return render()}
+    if(a==='adminadd'){const r=await api('/owner/admins','POST',{hospital_id:val('#ah'),name:val('#an'),cnic:val('#ac'),password:val('#ap')});toast(r.existing?EXIST:'Admin created.');return render()}
+  }catch(err){toast(err.message)}
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='role'){V.lid=val('#lid');V.lp=val('#lp');V.role=t.value;V.reg=false;render()}
+  else if(t.id==='date'&&t.value){V.date=t.value;render()}else if(t.id==='doc'){V.doc=t.value;render()}else if(t.id==='hosp'){V.hosp=t.value;V.doc='';render()}
+  else if(t.id in {rdoc:1,rdate:1,rst:1}){V.rf[{rdoc:'doctor',rdate:'date',rst:'status'}[t.id]]=t.value;render()}});
+let dbt;document.addEventListener('input',e=>{const t=e.target;if(t.id!=='rq'&&t.id!=='lq')return;clearTimeout(dbt);
+  dbt=setTimeout(async()=>{if(t.id==='rq')V.rf.q=t.value;else V.lq=t.value;const p=t.selectionStart;await render();const n=$('#'+t.id);if(n){n.focus();n.setSelectionRange(p,p)}},350)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lp'||e.target.id==='lid'))$('#go')?.click()});
+(async()=>{try{V.demo=(await api('/config')).demo}catch(e){}try{me=await api('/me')}catch(e){}render()})();
+
+</script></body></html>
