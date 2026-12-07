@@ -32,6 +32,8 @@ async function connect() {
 const SCHEMA = [
   `create table if not exists hospitals(id serial primary key,name text unique not null)`,
   `create table if not exists users(cnic text primary key,name text not null,role text not null,hospital_id integer,salt text,hash text,age integer,phone text,approved integer default 1,reg_hospital_id integer)`,
+  `alter table users add column if not exists email text`,
+  `create table if not exists password_resets(id serial primary key,cnic text,salt text,code_hash text,exp bigint,attempts integer default 0,used integer default 0,ts bigint)`,
   `create table if not exists doctors(id serial primary key,cnic text unique,hospital_id integer not null,name text,dept text,days text,opd_start text,opd_end text,slot integer)`,
   `create table if not exists leaves(doctor_id integer,date text,primary key(doctor_id,date))`,
   `create table if not exists appts(id serial primary key,pid text,doctor_id integer,doctor_name text,hospital_id integer,hospital_name text,date text,slot integer,time text,complaint text,status text,dx text default '',rx text default '',notes text default '',first_doctor text)`,
@@ -43,6 +45,7 @@ const SCHEMA = [
   `create table if not exists access_log(id serial primary key,doctor_cnic text,pid text,ts bigint)`,
   `create table if not exists login_attempts(cnic text,ts bigint)`
 ];
+const OPTIONAL = [`create unique index if not exists appts_one_active on appts(pid) where status in ('Waiting','In room')`]; // one active appointment per patient (skipped if old data already breaks the rule)
 let readyP;
-const ready = () => readyP || (readyP = (async () => { await connect(); for (const s of SCHEMA) await G.run(s); })().catch(e => { readyP = null; throw e; }));
+const ready = () => readyP || (readyP = (async () => { await connect(); for (const s of SCHEMA) await G.run(s); for (const s of OPTIONAL) { try { await G.run(s); } catch (e) { console.warn('Optional index skipped:', e.message); } } })().catch(e => { readyP = null; throw e; }));
 module.exports = { ready, ONLINE, one: (...a) => G.one(...a), all: (...a) => G.all(...a), run: (...a) => G.run(...a), tx: fn => txf(fn) };
