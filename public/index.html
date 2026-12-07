@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patient’s Appointment &amp; Record Management System</title>
 <style>:root{--bg:#fff;--card:#fff;--ink:#14303f;--mute:#5d7686;--line:#e2ecf2;--brand:#0b6fa8;--brand2:#0fb5a6;--bi:#fff;--soft:#eef6fb;--warn:#fff6dd;--wi:#855700;--ok:#e3f6ec;--oi:#0f6a40;--bad:#fdecea;--bdi:#a22b1f;--info:#e8f1ff;--ii:#1d4f9c;--sh:0 1px 3px rgba(20,48,63,.06),0 4px 14px rgba(11,111,168,.06);--f:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 var(--f)}
+body{margin:0;background:#fff url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'360'%20height%3D'360'%20viewBox%3D'0%200%20360%20360'%20fill%3D'none'%20stroke%3D'%230b6fa8'%20stroke-opacity%3D'.13'%20stroke-width%3D'1.4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cg%20transform%3D'translate(10%2012)%20rotate(-18%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M6%203v6a4%204%200%200%200%208%200V3'%2F%3E%3Cpath%20d%3D'M10%2013v2a5%205%200%200%200%2010%200v-1'%2F%3E%3Ccircle%20cx%3D'20'%20cy%3D'12'%20r%3D'2'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(100%2012)%20rotate(0%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M6%2018h8M3%2022h18M14%2022a7%207%200%200%200%200-14h-1'%2F%3E%3Cpath%20d%3D'M9%2014h2M9%2012a2%202%200%200%201-2-2V6h6v4a2%202%200%200%201-2%202zM12%206V3a1%201%200%200%200-1-1H9a1%201%200%200%200-1%201v3'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(190%2012)%20rotate(18%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M12%2022s8-4%208-10V5l-8-3-8%203v7c0%206%208%2010%208%2010z'%2F%3E%3Cpath%20d%3D'M9%2012l2%202%204-4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(280%2012)%20rotate(-9%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M20.84%204.61a5.5%205.5%200%200%200-7.78%200L12%205.67l-1.06-1.06a5.5%205.5%200%200%200-7.78%207.78l1.06%201.06L12%2021.23l7.78-7.78%201.06-1.06a5.5%205.5%200%200%200%200-7.78z'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(55%20102)%20rotate(9%2018%2018)%20scale(1.5)'%3E%3Ccircle%20cx%3D'12'%20cy%3D'7'%20r%3D'4'%2F%3E%3Cpath%20d%3D'M5%2021v-2a5%205%200%200%201%205-5h4a5%205%200%200%201%205%205v2'%2F%3E%3Cpath%20d%3D'M12%2015v3M10.5%2016.5h3'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(145%20102)%20rotate(-18%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M14.5%202v17.5c0%201.4-1.1%202.5-2.5%202.5s-2.5-1.1-2.5-2.5V2'%2F%3E%3Cpath%20d%3D'M8.5%202h7M14.5%2016h-5'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(235%20102)%20rotate(0%2018%2018)%20scale(1.5)'%3E%3Crect%20x%3D'2'%20y%3D'7'%20width%3D'20'%20height%3D'14'%20rx%3D'2'%2F%3E%3Cpath%20d%3D'M16%2021V5a2%202%200%200%200-2-2h-4a2%202%200%200%200-2%202v16'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(325%20102)%20rotate(18%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M2%2020v-8a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v8M2%2016h20M6%2010V6h5a3%203%200%200%201%203%203v1'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(10%20192)%20rotate(-9%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M22%2012h-4l-3%209L9%203l-3%209H2'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(100%20192)%20rotate(9%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M12%2022a7%207%200%200%200%207-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5%202.5-2%204.9-4%206.5C6%2011.1%205%2013%205%2015a7%207%200%200%200%207%207z'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(190%20192)%20rotate(-18%2018%2018)%20scale(1.5)'%3E%3Crect%20x%3D'2'%20y%3D'5'%20width%3D'20'%20height%3D'14'%20rx%3D'2'%2F%3E%3Ccircle%20cx%3D'8'%20cy%3D'12'%20r%3D'2'%2F%3E%3Cpath%20d%3D'M13%2010h5M13%2014h4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(280%20192)%20rotate(0%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M3%2021h18'%2F%3E%3Cpath%20d%3D'M5%2021V8l7-5%207%205v13'%2F%3E%3Cpath%20d%3D'M12%209v6M9%2012h6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(55%20282)%20rotate(18%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M20%2021v-2a4%204%200%200%200-4-4H8a4%204%200%200%200-4%204v2'%2F%3E%3Ccircle%20cx%3D'12'%20cy%3D'7'%20r%3D'4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(145%20282)%20rotate(-9%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2'%2F%3E%3Crect%20x%3D'8'%20y%3D'2'%20width%3D'8'%20height%3D'4'%20rx%3D'1'%2F%3E%3Cpath%20d%3D'M9%2012h6M9%2016h4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(235%20282)%20rotate(9%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M10.5%2020.5a5%205%200%200%201-7-7l10-10a5%205%200%200%201%207%207z'%2F%3E%3Cpath%20d%3D'M8.5%208.5l7%207'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(325%20282)%20rotate(-18%2018%2018)%20scale(1.5)'%3E%3Cpath%20d%3D'M9%203h6M10%203v6L4.5%2019a1.5%201.5%200%200%200%201.3%202.2h12.4a1.5%201.5%200%200%200%201.3-2.2L14%209V3'%2F%3E%3Cpath%20d%3D'M7.5%2015h9'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:360px 360px;color:var(--ink);font:16px/1.5 var(--f)}
 h1,h2,h3{margin:0;line-height:1.2}h3{font-size:1.05rem;margin-bottom:8px}.sec{margin:18px 0 10px}
 .ic{flex:none;vertical-align:-4px}
 .shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
@@ -34,13 +34,13 @@ h1,h2,h3{margin:0;line-height:1.2}h3{font-size:1.05rem;margin-bottom:8px}.sec{ma
 .dh{display:flex;justify-content:space-between;align-items:center}.dh .ico{background:var(--soft);color:var(--ink)}
 .b.Awaiting-report,.b.At-lab,.b.In-room{background:var(--info);color:var(--ii)}.b.Requested{background:var(--warn);color:var(--wi)}.b.Ready{background:var(--ok);color:var(--oi)}
 body.auth .authwrap{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
-.hero{background:#fff;color:var(--ink);padding:40px;display:flex;flex-direction:column;justify-content:center;gap:14px;border-right:1px solid var(--line)}
+.hero{background:transparent;color:var(--ink);padding:40px;display:flex;flex-direction:column;justify-content:center;gap:14px;border-right:1px solid var(--line)}
 .hero h1{font-size:1.9rem;color:var(--brand);line-height:1.2}.hero p{max-width:36ch;margin:0;font-size:1.02rem;color:var(--mute)}.illus{max-width:380px;width:100%}
 .feat{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}.feat li{display:flex;gap:8px;align-items:center}.feat .ic{color:var(--brand2)}
 .authcard{display:flex;flex-direction:column;justify-content:center;padding:32px;max-width:470px;width:100%;margin:0 auto}.authcard h2{font-size:1.6rem}
 .demo{margin-top:14px;font-size:.88rem;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
 @media (max-width:1000px){.split{grid-template-columns:1fr}.lk{position:static;order:-1}}
-@media (max-width:860px){.shell{grid-template-columns:1fr}.side{height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;z-index:5}
+@media (max-width:860px){body{background-size:300px 300px}.shell{grid-template-columns:1fr}.side{height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;z-index:5}
  .side nav{order:3;flex-direction:row;width:100%;overflow-x:auto;gap:4px}.side nav button{padding:8px 10px;white-space:nowrap;font-size:.9rem}
  .me{margin:0 0 0 auto;padding:4px 6px}.me .mt{display:none}.content{padding:14px 12px 60px}.topbar h1{font-size:1.3rem}
  body.auth .authwrap{grid-template-columns:1fr}.hero{padding:22px}.illus{max-width:210px}.hero h1{font-size:1.25rem}.feat{display:none}.authcard{padding:20px 16px}.welcome{padding:16px}.pics{display:none}.portal{display:none}.brand b{font-size:.74rem}}
@@ -81,9 +81,9 @@ const empty=t=>`<div class="empty">${t}</div>`,bd=s=>`<span class="b ${s.replace
 const ROLES=[['patient','Patient'],['doctor','Doctor'],['admin','Admin'],['owner','Owner'],['lab','Laboratory']];
 const st=n=>`<span class="sv" aria-label="${n} out of 5">${'★'.repeat(Math.round(n))}${'☆'.repeat(5-Math.round(n))}</span>`;
 const rate=(r,n)=>n?` ★${r} (${n})`:'';
-let me=null,V={tab:'',role:'patient',reg:false,date:new Date().toLocaleDateString('en-CA'),hosp:'',doc:'',edit:null,q:'',rv:null,lid:'',lp:'',rf:{q:'',doctor:'',date:'',status:'Done'},lq:'',draft:null};
+let me=null,V={tab:'',role:'patient',reg:false,date:new Date().toLocaleDateString('en-CA'),hosp:'',doc:'',edit:null,q:'',rv:null,lid:'',lp:'',fp:0,rf:{q:'',doctor:'',date:'',status:'Done'},lq:'',draft:null};
 async function api(p,m,b){const r=await fetch('/api'+p,{method:m||'GET',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});
-  const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&me&&p!=='/login'){me=null;render()}throw new Error(j.error||'Something went wrong')}return j}
+  const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&me&&p!=='/login'){me=null;render()}if(j.need_email&&me&&me.email){me.email=null;render()}throw new Error(j.error||'Something went wrong')}return j}
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,4500)};
 const val=id=>$(id).value;
 const fileLink=l=>l.file_ext?`<a href="/api/reports/${l.id}/file" target="_blank" rel="noopener">Open ${l.file_ext.toUpperCase()} file</a>`:'';
@@ -97,10 +97,10 @@ async function bookView(){
   <label>Doctor<select id="doc">${ds.map(x=>`<option value="${x.id}"${x.id==V.doc?' selected':''}>${esc(x.name)} – ${esc(x.dept)}${rate(x.rating,x.nrev)}</option>`).join('')}</select></label>
   <label>Date<input type="date" id="date" min="${new Date().toLocaleDateString('en-CA')}" value="${V.date}"></label></div>`;
   if(!V.doc)return h+empty('No doctors are listed at this hospital yet.');
-  const r=await api(`/slots?doctor=${V.doc}&date=${V.date}`);h+=`<p class="note">${esc(r.info)}</p>`;
+  const r=await api(`/slots?doctor=${V.doc}&date=${V.date}`);h+=`<p class="note">${esc(r.info)}<br>You can cancel an appointment only until 2 hours before its time, and you can hold one appointment at a time.</p>`+(r.active?'<div class="buffer" style="margin-bottom:12px">You already have an appointment (see My visits). You can book again after it is finished or cancelled.</div>':'');
   if(r.msg)return h+empty(esc(r.msg));
   return h+`<label style="margin-bottom:12px">Your complaint (needed to book)<textarea id="cmp"></textarea></label>`+r.slots.map(x=>`<div class="slot ${x.state==='free'?'free':x.state==='mine'?'mine':''}"><div class="t">${x.time}</div>
-  <div class="note" style="margin:0">${{free:'Open slot',mine:'Your appointment',taken:'Booked'}[x.state]}</div><div class="act">${x.state==='free'?`<button class="btn alt" data-act="book" data-id="${x.i}">Book</button>`:''}</div></div>`).join('');
+  <div class="note" style="margin:0">${{free:'Open slot',mine:'Your appointment',taken:'Booked',past:'Time passed'}[x.state]}</div><div class="act">${x.state==='free'&&!r.active?`<button class="btn alt" data-act="book" data-id="${x.i}">Book</button>`:''}</div></div>`).join('');
 }
 const rvForm=()=>`<div class="rv"><b>Review the ${V.rv.t}</b><div class="stars" role="group" aria-label="Star rating">${[1,2,3,4,5].map(n=>`<button type="button" class="star${n<=V.rv.s?' on':''}" data-act="star" data-id="${n}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div>
   <label>Your review (optional)<textarea id="rvt">${esc(V.rv.x)}</textarea></label><div class="act"><button class="btn alt" data-act="rvx">Cancel</button><button class="btn" data-act="rvsave">Submit review</button></div></div>`;
@@ -112,7 +112,7 @@ async function visitsView(){
   ${['Done','Awaiting report'].includes(a.status)?`<div><b>Diagnosis:</b> ${esc(a.dx)}</div><div><b>Medicine:</b> ${esc(a.rx)||'–'}</div>
    <div class="act" style="margin-top:10px;justify-content:flex-start">${(a.status==='Done'?['doctor','hospital']:[]).filter(t=>!rd.includes(t)).map(t=>`<button class="btn alt" data-act="rvopen" data-id="${a.id}" data-t="${t}">Review ${t}</button>`).join('')}${rd.includes('doctor')&&rd.includes('hospital')?'<span class="note" style="margin:0">Thanks for your reviews.</span>':''}</div>`:''}
   ${V.rv&&V.rv.id==a.id?rvForm():''}
-  ${a.status==='Waiting'?`<div class="act" style="margin-top:10px"><button class="btn alt" data-act="editc" data-id="${a.id}" data-c="${esc(a.complaint)}">Edit complaint</button><button class="btn bad" data-act="cancel" data-id="${a.id}">Cancel appointment</button></div>`:''}</div>`}).join('');
+  ${a.status==='Waiting'?`<div class="act" style="margin-top:10px"><button class="btn alt" data-act="editc" data-id="${a.id}" data-c="${esc(a.complaint)}">Edit complaint</button>${a.can_cancel?`<button class="btn bad" data-act="cancel" data-id="${a.id}">Cancel appointment</button>`:'<span class="note" style="margin:0">Cancellation is closed: less than 2 hours to the appointment.</span>'}</div>`:''}</div>`}).join('');
 }
 async function labsView(){const l=await api('/my-labs');return l.length?l.map(x=>`<div class="card">${labRow(x).replace('class="hist"','')}</div>`).join(''):empty('No lab reports yet. Reports uploaded by a laboratory appear here.')}
 const revList=l=>l.length?l.map(r=>`<div class="card"><div class="act" style="justify-content:space-between"><span>${st(r.stars)} <b>${r.target?cap(r.target)+(r.target==='doctor'?' · '+esc(r.doctor_name):''):''}</b></span><small>${r.date}</small></div>${r.text?`<p style="margin:6px 0 0">${esc(r.text)}</p>`:''}${r.patient?`<small>by ${esc(r.patient)}</small>`:''}</div>`).join(''):empty('No reviews yet.');
@@ -120,7 +120,7 @@ async function dreviewsView(){const r=await api('/my-reviews');return `<p class=
 async function areviewsView(){const r=await api('/admin/reviews');return `<p class="note">${r.avg?`Hospital rating: ${st(r.avg)} ${r.avg}`:'No hospital ratings yet.'} Doctor reviews are shown with the doctor’s name.</p>`+revList(r.list)}
 async function docsView(){
   const ds=await api('/admin/doctors'),e=V.edit;let h=`<div class="bar"><button class="btn" data-act="docnew">Add doctor</button></div>`;
-  if(e){h+=`<div class="card"><h3>${e.id?'Edit':'Add'} doctor</h3><div class="f"><label>Name<input id="fn" value="${esc(e.name||'')}"></label>
+  if(e){h+=`<div class="card"><h3>${e.id?'Edit':'Add'} doctor</h3><div class="f"><label>Name<input id="fn" value="${esc(e.name||'')}"></label><label>Email address (needed for password reset)<input id="fm" type="email" value="${esc(e.email||'')}"></label>
   ${e.id?`<div class="note" style="margin:0">Login ID: ${e.cnic}</div>`:`<div class="f2"><label>ID card number<input id="fc" inputmode="numeric" placeholder="12345-1234567-1"></label><label>Password (6+ characters)<input id="fp" type="password"></label></div>`}
   <div class="f2"><label>Department<input id="fd" value="${esc(e.dept||'')}"></label><label>Minutes per patient<select id="fl">${[10,15,20,30].map(m=>`<option${m===(e.slot||15)?' selected':''}>${m}</option>`).join('')}</select></label></div>
   <div class="days">${DN.map((n,i)=>`<label><input type="checkbox" class="dy" value="${i}"${(e.days||[1,2,3,4,5]).includes(i)?' checked':''}>${n}</label>`).join('')}</div>
@@ -133,7 +133,7 @@ async function docsView(){
 }
 async function labstaffView(){
   const l=await api('/admin/lab');
-  return `<div class="card"><h3>Add laboratory account</h3><div class="f"><label>Lab name<input id="ln" placeholder="e.g. Main Laboratory"></label><div class="f2"><label>ID card number<input id="lc" inputmode="numeric"></label><label>Password (6+)<input id="lpw" type="password"></label></div><button class="btn" data-act="labadd">Create lab account</button></div></div>`+
+  return `<div class="card"><h3>Add laboratory account</h3><div class="f"><label>Lab name<input id="ln" placeholder="e.g. Main Laboratory"></label><label>Email address (needed for password reset)<input id="lm" type="email"></label><div class="f2"><label>ID card number<input id="lc" inputmode="numeric"></label><label>Password (6+)<input id="lpw" type="password"></label></div><button class="btn" data-act="labadd">Create lab account</button></div></div>`+
   (l.length?`<div class="grid">${l.map(x=>`<div class="card"><h3>${esc(x.name)}</h3><small>Login ID ${x.cnic}</small><div class="act" style="margin-top:10px;justify-content:flex-start"><button class="btn bad" data-act="labdel" data-id="${x.cnic}" data-n="${esc(x.name)}">Remove</button></div></div>`).join('')}</div>`:empty('No laboratory accounts yet.'));
 }
 async function hospView(){
@@ -142,7 +142,7 @@ async function hospView(){
   <div>Admins: ${h.admins.map(a=>esc(a.name)+' <small>('+a.cnic+')</small>').join(', ')||'none yet'}</div><div class="act" style="margin-top:12px;justify-content:flex-start"><button class="btn bad" data-act="hospdel" data-id="${h.id}" data-n="${esc(h.name)}">Delete hospital</button></div></div>`).join('')}</div>
   <div class="card" style="margin-top:12px"><h3>Add hospital</h3><div class="bar" style="margin:10px 0 0"><label style="flex:1">Hospital name<input id="hn"></label><button class="btn" data-act="hospadd" style="align-self:end">Add</button></div></div>
   <div class="card"><h3>Add hospital admin</h3><div class="f"><label>Hospital<select id="ah">${hs.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('')}</select></label>
-  <label>Admin name<input id="an"></label><div class="f2"><label>ID card number<input id="ac" inputmode="numeric"></label><label>Password (6+)<input id="ap" type="password"></label></div><button class="btn" data-act="adminadd">Create admin</button></div></div>`;
+  <label>Admin name<input id="an"></label><label>Email address (needed for password reset)<input id="am" type="email"></label><div class="f2"><label>ID card number<input id="ac" inputmode="numeric"></label><label>Password (6+)<input id="ap" type="password"></label></div><button class="btn" data-act="adminadd">Create admin</button></div></div>`;
 }
 const b64=f=>new Promise((ok,no)=>{if(!f)return ok(null);if(f.size>3*1024*1024)return no(new Error('The file must be under 3 MB.'));const r=new FileReader();r.onload=()=>ok({name:f.name,data:String(r.result).split(',')[1]});r.onerror=()=>no(new Error('Could not read the file.'));r.readAsDataURL(f)});
 async function upload(body,fileEl){const x=await b64(fileEl.files[0]);await api('/lab/upload','POST',{...body,filename:x?x.name:'',data:x?x.data:''});toast('Report uploaded.');render()}
@@ -180,15 +180,17 @@ function donut(c){const it=c.items.filter(x=>x.value>0),tot=it.reduce((a,x)=>a+x
   <div class="legend">${it.map((x,i)=>`<div><i style="background:${PAL[i%6]}"></i>${esc(x.label)}: <b>${x.value}</b></div>`).join('')}</div></div></div>`}
 const PI={patient:['user','heart','bed'],doctor:['stethoscope','doctor','activity'],admin:['shieldcheck','briefcase','idcard'],lab:['microscope','testtube','droplet'],owner:['hospital','shieldcheck','users']};
 const PORTAL={patient:'Patient Portal',doctor:'Doctor Portal',admin:'Admin Portal',lab:'Laboratory Portal',owner:'Owner Portal'};
-const T={patient:[['home','Dashboard','heart'],['book','Book appointment','calendar'],['visits','My visits','bed'],['labs','Lab reports','testtube']],
-  doctor:[['home','Dashboard','activity'],['opd','My OPD','stethoscope'],['dreviews','My reviews','star']],
-  admin:[['home','Dashboard','shieldcheck'],['docs','Doctors','doctor'],['labstaff','Lab staff','microscope'],['patients','Patients','usercheck'],['records','Patient records','clipboard'],['areviews','Reviews','star']],
-  owner:[['home','Dashboard','hospital'],['hosp','Hospitals','hospital'],['patients','Patients','usercheck']],
-  lab:[['home','Dashboard','microscope'],['lab','Laboratory','testtube']]};
-const VIEWS={home:homeView,book:bookView,visits:visitsView,labs:labsView,opd:opdView,dreviews:dreviewsView,docs:docsView,labstaff:labstaffView,patients:patientsView,records:recordsView,areviews:areviewsView,hosp:hospView,lab:labView};
+const ACC=['account','Account','idcard'];
+const T={patient:[['home','Dashboard','heart'],['book','Book appointment','calendar'],['visits','My visits','bed'],['labs','Lab reports','testtube'],ACC],
+  doctor:[['home','Dashboard','activity'],['opd','My OPD','stethoscope'],['dreviews','My reviews','star'],ACC],
+  admin:[['home','Dashboard','shieldcheck'],['docs','Doctors','doctor'],['labstaff','Lab staff','microscope'],['records','Patient records','clipboard'],['areviews','Reviews','star'],ACC],
+  owner:[['home','Dashboard','hospital'],['hosp','Hospitals','hospital'],ACC],
+  lab:[['home','Dashboard','microscope'],['lab','Laboratory','testtube'],ACC]};
+const VIEWS={account:accountView,home:homeView,book:bookView,visits:visitsView,labs:labsView,opd:opdView,dreviews:dreviewsView,docs:docsView,labstaff:labstaffView,records:recordsView,areviews:areviewsView,hosp:hospView,lab:labView};
 async function render(){
   const m=$('#main');
   if(!me){document.body.classList.add('auth');m.innerHTML=await authView();return}
+  if(!me.email){document.body.classList.add('auth');m.innerHTML=gateView();return}
   document.body.classList.remove('auth');
   const t=T[me.role];if(!t.some(x=>x[0]===V.tab))V.tab='home';const cur=t.find(x=>x[0]===V.tab);
   let body;try{body=await VIEWS[V.tab]()}catch(e){body=empty(esc(e.message))}
@@ -204,18 +206,35 @@ async function homeView(){
   <div class="two">${d.bar?barChart(d.bar):''}${d.donut?donut(d.donut):''}</div>
   ${d.next&&d.next.length?`<div class="card"><h3>${ic('calendar')} Your next appointments</h3>${d.next.map(n=>`<div class="hist"><b>${n.date} · ${n.time}</b> — ${esc(n.doctor_name)}, ${esc(n.hospital_name)}</div>`).join('')}</div>`:''}`;
 }
-async function authView(){
-  const r=V.reg&&V.role==='patient',hs=r?await api('/public/hospitals'):[];
+async function authView0(){
+  const r=V.reg&&V.role==='patient';
   return `<div class="authwrap"><div class="hero">${ILLUS}<h1>${NAME}</h1><p>Appointments, records and lab reports for every partner hospital, linked to one ID card.</p>
   <ul class="feat"><li>${ic('calendar')} Online appointments</li><li>${ic('flask')} Lab reports in one place</li><li>${ic('shield')} Secure, role-based access</li></ul></div>
-  <div class="authcard"><h2>${r?'Patient registration':'Welcome back'}</h2><p class="note">${r?'Your account becomes active after the hospital admin or owner approves it.':'Log in with your ID card number and password.'}</p><div class="f">
+  <div class="authcard"><h2>${r?'Patient registration':'Welcome back'}</h2><p class="note">${r?'Create your patient account. You can log in right away.':'Log in with your ID card number and password.'}</p><div class="f">
   <label>ID card number<input id="lid" inputmode="numeric" placeholder="12345-1234567-1" autocomplete="username" value="${esc(V.lid)}"></label>
-  ${r?`<label>Full name<input id="rn"></label><div class="f2"><label>Age<input id="ra" type="number" min="0" max="120"></label><label>Phone<input id="rp"></label></div><label>Register with hospital<select id="rh">${hs.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('')}</select></label>`:''}
+  ${r?`<label>Full name<input id="rn"></label><div class="f2"><label>Age<input id="ra" type="number" min="0" max="120"></label><label>Phone<input id="rp"></label></div><label>Email address (required, used to reset a forgotten password)<input id="re" type="email" autocomplete="email" required></label>`:''}
   <label>Password<input id="lp" type="password" autocomplete="current-password" value="${esc(V.lp)}"></label>
   ${r?'':`<label>Login as<select id="role">${ROLES.map(x=>`<option value="${x[0]}"${x[0]===V.role?' selected':''}>${x[1]}</option>`).join('')}</select></label>`}
-  ${r?'':'<p class="note" style="margin:0">Doctors, admins and the owner can choose “Patient” here to use their own patient account with the same ID card and password.</p>'}<button class="btn" id="go" data-act="${r?'register':'login'}">${r?'Register':'Log in'}</button>
-  ${V.role==='patient'?`<button class="btn alt" data-act="authsw">${r?'I already have an account':'New patient? Register here'}</button>`:`<div class="note" style="margin:0">${{doctor:'Doctor accounts are created by your hospital admin.',admin:'Hospital admin accounts are created by the platform owner.',owner:'Platform owner only.',lab:'Laboratory accounts are created by your hospital admin.'}[V.role]}</div>`}</div>
-  ${r||!V.demo?'':`<div class="demo"><b>Demo ${V.role} login</b> (change before real use)<br>${{patient:'33333-3333333-3 / patient123',doctor:'22222-2222222-2 / doctor123',admin:'11111-1111111-1 / admin123',owner:'99999-9999999-9 / owner123',lab:'88888-8888888-8 / lab123'}[V.role]}</div>`}</div></div>`;
+  ${r?'':'<p class="note" style="margin:0">Doctors, admins and the owner can choose “Patient” here to use their own patient account with the same ID card and password.</p>'}<button class="btn" id="go" data-act="${r?'register':'login'}">${r?'Register':'Log in'}</button>${r?'':'<button class="btn alt" data-act="fp1" style="border-color:transparent">Forgot password?</button>'}
+  ${V.role==='patient'?`<button class="btn alt" data-act="authsw">${r?'I already have an account':'New patient? Register here'}</button>`:`<div class="note" style="margin:0">${{doctor:'Doctor accounts are created by your hospital admin.',admin:'Hospital admin accounts are created by the platform owner.',owner:'Platform owner only.',lab:'Laboratory accounts are created by your hospital admin.'}[V.role]}</div>`}</div></div></div>`;
+}
+
+const forgotCard=()=>`<div class="authcard"><h2>${V.fp===1?'Forgot password':'Enter the code'}</h2><p class="note">${V.fp===1?'Enter your ID card number. We email a 6-digit code to the address saved on your account.':'Check your email for the 6-digit code (valid for 10 minutes), then choose a new password.'}</p><div class="f">
+  <label>ID card number<input id="lid" inputmode="numeric" placeholder="12345-1234567-1" value="${esc(V.lid)}"${V.fp===2?' readonly':''}></label>
+  ${V.fp===2?`<label>6-digit code<input id="fc6" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><label>New password (6+ characters)<input id="np1" type="password" autocomplete="new-password"></label><label>Repeat new password<input id="np2" type="password" autocomplete="new-password"></label>`:''}
+  <button class="btn" id="go" data-act="${V.fp===1?'fpsend':'fpreset'}">${V.fp===1?'Send code':'Reset password'}</button>
+  ${V.fp===2?'<button class="btn alt" data-act="fpsend">Send a new code</button>':''}<button class="btn alt" data-act="fpback">Back to login</button></div>
+  <p class="note" style="margin-top:12px">No email saved on your account? Log in with your password and add one under Account, or ask your hospital admin.</p></div>`;
+async function authView(){const html=await authView0();if(!V.fp)return html;return html.slice(0,html.indexOf('<div class="authcard">'))+forgotCard()+'</div>'}
+const gateView=()=>`<div class="authwrap"><div class="hero">${ILLUS}<h1>${NAME}</h1><p>One last step to protect your account.</p></div><div class="authcard"><h2>Add your email address</h2><p class="note">Hello ${esc(me.name)}. Every account needs an email address so you can reset a forgotten password with a code. Enter it once to continue.</p><div class="f">
+  <label>Email address<input id="ge" type="email" autocomplete="email"></label><label>Your password (to confirm)<input id="gp" type="password" autocomplete="current-password"></label>
+  <button class="btn" id="go" data-act="gatesave">Save and continue</button><button class="btn alt" data-act="logout">Log out</button></div></div></div>`;
+async function accountView(){
+  const a=await api('/account');
+  return `<div class="two"><div class="card"><h3>${ic('idcard')} Email for password reset</h3><p class="note">${a.email?'Saved email: <b>'+esc(a.email)+'</b>':'No email saved yet. Add one so you can reset a forgotten password.'}</p>
+  <div class="f"><label>Email address<input id="ae" type="email" autocomplete="email" value="${esc(a.email||'')}"></label><label>Your password (to confirm)<input id="ap0" type="password" autocomplete="current-password"></label><button class="btn" data-act="saveemail">Save email</button></div></div>
+  <div class="card"><h3>${ic('shield')} Change password</h3><div class="f"><label>Current password<input id="cp0" type="password" autocomplete="current-password"></label><label>New password (6+ characters)<input id="cp1" type="password" autocomplete="new-password"></label><label>Repeat new password<input id="cp2" type="password" autocomplete="new-password"></label><button class="btn" data-act="savepw">Change password</button></div>
+  <p class="note" style="margin-top:10px">You stay logged in here. Other devices are logged out.</p></div></div>`;
 }
 const profileCard=()=>`<div class="card"><h3>Complete your patient profile</h3><p class="note">Doctors need your age and phone number when you visit.</p><div class="f2"><label>Age<input id="pa" type="number" min="0" max="120"></label><label>Phone<input id="pp"></label></div><button class="btn" data-act="profile" style="margin-top:10px">Save profile</button></div>`;
 // ----- doctor portal -----
@@ -262,14 +281,7 @@ async function recordsView(){
   <td>${a.reports.length?a.reports.map(x=>`${esc(x.test)}${x.status!=='Ready'?' <small>(pending)</small>':x.ext?` <a href="/api/reports/${x.id}/file" target="_blank" rel="noopener">${x.ext.toUpperCase()}</a>`:''}${x.summary?'<br><small>'+esc(x.summary)+'</small>':''}`).join('<hr style="border:0;border-top:1px solid var(--line)">'):'–'}</td>
   <td>${esc(a.rx)||'–'}</td><td>${esc(a.dx)||'–'}</td><td>${bd(a.status)}</td></tr>`).join('')}</tbody></table></div>`:empty('No records match these filters.'));
 }
-// ----- admin/owner: approve or register patients -----
-async function patientsView(){
-  const l=await api('/staff/patients/pending');
-  return `<div class="card"><h3>${ic('plus')} Register a patient</h3><p class="note">Patients cannot log in until you register or approve them.</p><div class="f"><div class="f2"><label>ID card number<input id="sc" inputmode="numeric"></label><label>Full name<input id="sn"></label></div>
-  <div class="f2"><label>Age<input id="sa" type="number" min="0" max="120"></label><label>Phone<input id="sp"></label></div><label>Password (6+ characters)<input id="spw" type="password"></label><button class="btn" data-act="staffreg">Register patient</button></div></div>
-  <h3 class="sec">Waiting for approval (${l.length})</h3>`+(l.length?`<div class="grid">${l.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><div class="note" style="margin:0">ID ${p.cnic}<br>${esc(p.age??'–')} yrs · ${esc(p.phone||'–')}<br>Chose: ${esc(p.hospital||'no hospital')}</div>
-  <div class="act" style="margin-top:10px;justify-content:flex-start"><button class="btn" data-act="appr" data-id="${p.cnic}">Approve</button><button class="btn bad" data-act="rej" data-id="${p.cnic}" data-n="${esc(p.name)}">Reject</button></div></div>`).join('')}</div>`:empty('No patients are waiting for approval.'));
-}
+
 // ----- laboratory -----
 async function labView(){
   const [r,hs]=await Promise.all([api('/lab/overview'),api('/lab/history?q='+encodeURIComponent(V.lq))]);
@@ -291,8 +303,15 @@ document.addEventListener('click',async e=>{
     if(a==='dlgx')return $('#dlg').close();
     if(a==='authsw'){V.lid=val('#lid');V.lp=val('#lp');V.reg=!V.reg;return render()}
     if(a==='login'){me=await api('/login','POST',{cnic:val('#lid'),password:val('#lp'),role:V.role});V.tab='home';V.lid=V.lp='';return render()}
-    if(a==='register'){await api('/register','POST',{cnic:val('#lid'),name:val('#rn'),age:val('#ra'),phone:val('#rp'),password:val('#lp'),hospital_id:val('#rh')});
-      V.reg=false;V.lp='';toast('Registration received. You can log in after the hospital admin or owner approves your account.');return render()}
+    if(a==='register'){await api('/register','POST',{cnic:val('#lid'),name:val('#rn'),age:val('#ra'),phone:val('#rp'),email:val('#re'),password:val('#lp')});
+      me=await api('/login','POST',{cnic:val('#lid'),password:val('#lp'),role:'patient'});V.reg=false;V.tab='home';V.lid=V.lp='';return render()}
+    if(a==='fp1'){V.lid=val('#lid');V.fp=1;return render()}
+    if(a==='fpsend'){const r=await api('/forgot','POST',{cnic:val('#lid')});V.lid=val('#lid');V.fp=2;toast(r.message);return render()}
+    if(a==='fpback'){V.fp=0;return render()}
+    if(a==='fpreset'){if(val('#np1')!==val('#np2'))throw new Error('The two new passwords do not match.');await api('/reset','POST',{cnic:val('#lid'),code:val('#fc6'),password:val('#np1')});V.fp=0;V.lp='';toast('Password changed. Log in with your new password.');return render()}
+    if(a==='saveemail'){const r=await api('/account/email','POST',{email:val('#ae'),password:val('#ap0')});me.email=r.email;toast('Email saved.');return render()}
+    if(a==='gatesave'){const r=await api('/account/email','POST',{email:val('#ge'),password:val('#gp')});me.email=r.email;V.tab='home';toast('Email saved. Thank you.');return render()}
+    if(a==='savepw'){if(val('#cp1')!==val('#cp2'))throw new Error('The two new passwords do not match.');await api('/change-password','POST',{current:val('#cp0'),password:val('#cp1')});toast('Password changed. Other devices were logged out.');return render()}
     if(a==='logout'){await api('/logout','POST');me=null;V.tab='home';return render()}
     if(a==='tab'){V.tab=id;V.rv=null;return render()}
     if(a==='profile'){const r=await api('/profile','POST',{age:val('#pa'),phone:val('#pp')});me.age=r.age;me.phone=r.phone;return render()}
@@ -318,21 +337,18 @@ document.addEventListener('click',async e=>{
     if(a==='docx'){V.edit=null;return render()}
     if(a==='docedit'){V.edit=(await api('/admin/doctors')).find(x=>x.id==id);return render()}
     if(a==='docdel'){if(!confirm(`Remove ${d.n}? Their login is deleted and upcoming bookings are cancelled. Past records stay.`))return;await api('/admin/doctors/'+id,'DELETE');return render()}
-    if(a==='docsave'){const f={name:val('#fn'),dept:val('#fd'),start:val('#fs'),end:val('#fe'),slot:val('#fl'),days:$$('.dy:checked').map(x=>+x.value)};
+    if(a==='docsave'){const f={name:val('#fn'),email:val('#fm'),dept:val('#fd'),start:val('#fs'),end:val('#fe'),slot:val('#fl'),days:$$('.dy:checked').map(x=>+x.value)};
       let r;if(id)await api('/admin/doctors/'+id,'PUT',f);else r=await api('/admin/doctors','POST',{...f,cnic:val('#fc'),password:val('#fp')});V.edit=null;toast(r&&r.existing?EXIST:'Doctor saved.');return render()}
-    if(a==='labadd'){const r=await api('/admin/lab','POST',{name:val('#ln'),cnic:val('#lc'),password:val('#lpw')});toast(r.existing?EXIST:'Lab account created.');return render()}
+    if(a==='labadd'){const r=await api('/admin/lab','POST',{name:val('#ln'),email:val('#lm'),cnic:val('#lc'),password:val('#lpw')});toast(r.existing?EXIST:'Lab account created.');return render()}
     if(a==='labdel'){if(!confirm(`Remove the lab account ${d.n}?`))return;await api('/admin/lab/'+encodeURIComponent(id),'DELETE');return render()}
     if(a==='arrived'){await api('/lab/arrived/'+id,'POST');return render()}
     if(a==='labcheck'){await api('/lab/checkin','POST',{cnic:val('#wc'),test:val('#wt')});toast('Patient checked in. The report is now pending.');return render()}
     if(a==='labup')return await upload({request_id:id,summary:val('#rs'+id)},$('#rf'+id));
     if(a==='labwalk')return await upload({cnic:val('#wc'),test:val('#wt'),summary:val('#ws')},$('#wf'));
-    if(a==='staffreg'){await api('/staff/patients','POST',{cnic:val('#sc'),name:val('#sn'),age:val('#sa'),phone:val('#sp'),password:val('#spw')});toast('Patient registered. They can log in now.');return render()}
-    if(a==='appr'){await api(`/staff/patients/${encodeURIComponent(id)}/approve`,'POST');toast('Patient approved.');return render()}
-    if(a==='rej'){if(!confirm(`Reject ${d.n}? Their registration is deleted.`))return;await api('/staff/patients/'+encodeURIComponent(id),'DELETE');return render()}
     if(a==='hospadd'){await api('/owner/hospitals','POST',{name:val('#hn')});return render()}
     if(a==='hospdel'){if(!confirm(`Delete “${d.n}”?\n\nIts admins, doctors and lab accounts are removed and upcoming bookings are cancelled. Patients’ past visits and reports stay in their history.`))return;
       await api('/owner/hospitals/'+id,'DELETE');toast('Hospital deleted.');return render()}
-    if(a==='adminadd'){const r=await api('/owner/admins','POST',{hospital_id:val('#ah'),name:val('#an'),cnic:val('#ac'),password:val('#ap')});toast(r.existing?EXIST:'Admin created.');return render()}
+    if(a==='adminadd'){const r=await api('/owner/admins','POST',{hospital_id:val('#ah'),name:val('#an'),email:val('#am'),cnic:val('#ac'),password:val('#ap')});toast(r.existing?EXIST:'Admin created.');return render()}
   }catch(err){toast(err.message)}
 });
 document.addEventListener('change',e=>{const t=e.target;
@@ -341,7 +357,7 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.id in {rdoc:1,rdate:1,rst:1}){V.rf[{rdoc:'doctor',rdate:'date',rst:'status'}[t.id]]=t.value;render()}});
 let dbt;document.addEventListener('input',e=>{const t=e.target;if(t.id!=='rq'&&t.id!=='lq')return;clearTimeout(dbt);
   dbt=setTimeout(async()=>{if(t.id==='rq')V.rf.q=t.value;else V.lq=t.value;const p=t.selectionStart;await render();const n=$('#'+t.id);if(n){n.focus();n.setSelectionRange(p,p)}},350)});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lp'||e.target.id==='lid'))$('#go')?.click()});
-(async()=>{try{V.demo=(await api('/config')).demo}catch(e){}try{me=await api('/me')}catch(e){}render()})();
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lp'||e.target.id==='lid'||e.target.id==='np2'||e.target.id==='fc6'||e.target.id==='gp'))$('#go')?.click()});
+(async()=>{try{me=await api('/me')}catch(e){}render()})();
 
 </script></body></html>
