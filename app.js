@@ -138,10 +138,23 @@ app.post('/api/book', pat, A(async (q, s) => {
   const at = apptMs(q.body.date, timeOf(d, i)); if (at != null && at <= Date.now()) throw E(400, 'That time has already passed. Pick a later slot.');
   await expireStale(q.user.cnic);
   if (await hasActive(q.user.cnic)) throw E(409, 'You already have an appointment. You can book again after it is finished or cancelled.');
-  try { await run('insert into appts(pid,doctor_id,doctor_name,hospital_id,hospital_name,date,slot,time,complaint,status) values(?,?,?,?,?,?,?,?,?,?)', q.user.cnic, d.id, d.name, d.hospital_id, await hosp(d.hospital_id), q.body.date, i, timeOf(d, i), c, 'Waiting'); }
-  catch (e) { if (e.code === '23505') throw E(409, e.constraint === 'appts_one_active' ? 'You already have an appointment. You can book again after it is finished or cancelled.' : 'That slot was just taken.'); throw e; } s.json({ ok: 1 }); }));
+  const hn = await hosp(d.hospital_id); let row;
+  try { row = await one('insert into appts(pid,doctor_id,doctor_name,hospital_id,hospital_name,date,slot,time,complaint,status,booked_at) values(?,?,?,?,?,?,?,?,?,?,?) returning id', q.user.cnic, d.id, d.name, d.hospital_id, hn, q.body.date, i, timeOf(d, i), c, 'Waiting', Date.now()); }
+  catch (e) { if (e.code === '23505') throw E(409, e.constraint === 'appts_one_active' ? 'You already have an appointment. You can book again after it is finished or cancelled.' : 'That slot was just taken.'); throw e; }
+  s.json({ ok: 1, id: row.id, slip_no: slipNo(row.id), token: i + 1, date: q.body.date, time: timeOf(d, i), doctor: d.name, hospital: hn }); }));
 app.get('/api/visits', pat, A(async (q, s) => s.json((await all(`select a.id,a.doctor_name,a.hospital_name hospital,a.first_doctor,(select string_agg(target,',') from reviews where appt_id=a.id) reviewed,a.date,a.time,a.complaint,a.status,
   case when a.status in ('Done','Awaiting report') then a.dx else '' end dx,case when a.status in ('Done','Awaiting report') then a.rx else '' end rx from appts a where a.pid=? order by a.date desc,a.slot desc`, q.user.cnic)).map(r => ({ ...r, can_cancel: canCancel(r) })))));
+const slipNo = id => 'PARMS-' + String(id).padStart(6, '0');
+const fmtDT = ms => ms ? new Date(Number(ms)).toLocaleString('en-GB', { timeZone: TZ, day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }).replace(/\b(am|pm)\b/, m => m.toUpperCase()) : 'Not recorded';
+app.get('/api/visits/:id/slip.pdf', pat, A(async (q, s) => { // the patient's own appointment slip (PDF with the PARMS logo watermark)
+  const a = await one('select a.*,u.name pname,u.age page,u.phone pphone from appts a join users u on u.cnic=a.pid where a.id=? and a.pid=?', Number(q.params.id) || 0, q.user.cnic);
+  if (!a) throw E(404, 'Appointment not found.'); if (a.status === 'Cancelled') throw E(400, 'This appointment was cancelled, so there is no slip.');
+  const d = a.doctor_id ? await one(`select ${DC} from doctors where id=?`, a.doctor_id) : null, at = apptMs(a.date, a.time), lock = at != null ? at - CANCEL_LOCK : null;
+  const pdf = await require('./slip').makeSlip({ slipNo: slipNo(a.id), token: a.slot + 1, status: a.status, hospital: a.hospital_name || '-', doctor: a.doctor_name || '-', dept: d ? d.dept : '-', opdTiming: d ? `${clock(mins(d.start))} - ${clock(mins(d.end))}` : '-',
+    dateText: new Date(a.date + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' }), timeText: a.time,
+    patient: { name: a.pname, cnic: a.pid, age: a.page, phone: a.pphone }, complaint: a.complaint, bookedAtText: fmtDT(a.booked_at),
+    cancelText: a.status === 'Waiting' ? (lock != null && lock > Date.now() ? fmtDT(lock) : 'Cancellation is closed') : 'Not applicable', apptId: a.id, generatedText: fmtDT(Date.now()) });
+  s.setHeader('Content-Type', 'application/pdf'); s.setHeader('Cache-Control', 'no-store'); s.setHeader('Content-Disposition', `${q.query.dl ? 'attachment' : 'inline'}; filename="${slipNo(a.id)}.pdf"`); s.end(pdf); }));
 const myWaiting = async q => { const a = await one("select * from appts where id=? and pid=? and status='Waiting'", Number(q.params.id) || 0, q.user.cnic); if (!a) throw E(404, 'Appointment not found or already started.'); return a; };
 app.post('/api/visits/:id/cancel', pat, A(async (q, s) => { const a = await myWaiting(q); if (!canCancel(a)) throw E(403, 'Appointments can’t be cancelled within 2 hours of the appointment time.'); await run("update appts set status='Cancelled' where id=?", a.id); s.json({ ok: 1 }); }));
 app.post('/api/visits/:id/complaint', pat, A(async (q, s) => { const a = await myWaiting(q), c = String(q.body.complaint || '').trim().slice(0, 500); if (!c) throw E(400, 'The complaint can’t be empty.'); await run('update appts set complaint=? where id=?', c, a.id); s.json({ ok: 1 }); }));

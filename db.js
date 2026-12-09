@@ -37,6 +37,7 @@ const SCHEMA = [
   `create table if not exists doctors(id serial primary key,cnic text unique,hospital_id integer not null,name text,dept text,days text,opd_start text,opd_end text,slot integer)`,
   `create table if not exists leaves(doctor_id integer,date text,primary key(doctor_id,date))`,
   `create table if not exists appts(id serial primary key,pid text,doctor_id integer,doctor_name text,hospital_id integer,hospital_name text,date text,slot integer,time text,complaint text,status text,dx text default '',rx text default '',notes text default '',first_doctor text)`,
+  `alter table appts add column if not exists booked_at bigint`,
   `create unique index if not exists appts_slot_uq on appts(doctor_id,date,slot) where status<>'Cancelled'`,
   `create table if not exists sessions(token text primary key,cnic text,as_role text,ts bigint)`,
   `create table if not exists reviews(id serial primary key,appt_id integer,target text,pid text,doctor_id integer,doctor_name text,hospital_id integer,hospital_name text,stars integer,text text,date text,unique(appt_id,target))`,
